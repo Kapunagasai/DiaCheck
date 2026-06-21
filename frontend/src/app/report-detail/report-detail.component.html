@@ -1,0 +1,61 @@
+<div class="report-detail-container">
+  <div class="header-nav">
+    <button class="btn-back" (click)="goBack()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Back to Assessments
+    </button>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="report-section" *ngIf="report">
+      <h2>Diagnosis Report</h2>
+      <div class="report-card" [style.border-left-color]="getRiskLevelColor(report.probability)">
+        <div class="card-header">
+          <span class="report-date">{{ report.date | date:'shortDate' }}</span>
+          <span class="risk-badge" [style.color]="getRiskLevelColor(report.probability)">
+            {{ getRiskLevelText(report.probability) }}
+          </span>
+        </div>
+        
+        <!-- Urgent Warning Banner for High Risk -->
+        <div class="urgent-warning" *ngIf="report.probability > 0.7 || report.glucose > 180">
+          <div class="warning-icon">⚠️</div>
+          <div class="warning-content">
+            <strong>URGENT: CONSULT YOUR DOCTOR IMMEDIATELY</strong>
+            <p>Your results indicate high diabetes risk. Please seek medical attention for proper evaluation and treatment.</p>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <span class="label">Glucose:</span>
+            <span class="value">{{ report.glucose }} mg/dL</span>
+          </div>
+          <div class="metric">
+            <span class="label">BMI:</span>
+            <span class="value">{{ report.bmi }}</span>
+          </div>
+          <div class="metric">
+            <span class="label">Risk:</span>
+            <span class="value">{{ (report.probability * 100) | number:'1.1-1' }}%</span>
+          </div>
+          <div class="metric">
+            <span class="label">Age:</span>
+            <span class="value">{{ report.age }}</span>
+          </div>
+        </div>
+
+        <div class="explanation-box">
+          <div [innerHTML]="formatExplanation(report.explanation)"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chatbot-section">
+      <app-chatbot [reportId]="report?.id"></app-chatbot>
+    </div>
+  </div>
+</div>

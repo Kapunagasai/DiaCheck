@@ -1,0 +1,98 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-image">
+      <img src="assets/medical_workstation.png" alt="Clinical Precision" />
+      <div class="image-overlay">
+        <h2>Join Today</h2>
+        <p>Start your journey towards precision medical diagnostics and personalized wellness.</p>
+      </div>
+    </div>
+
+    <div class="auth-form-container">
+      <div class="auth-header">
+        <h2>Create Account</h2>
+        <p>Join Women's Health AI — it's free</p>
+      </div>
+
+    <form class="auth-form" (ngSubmit)="onSignup()">
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input 
+          type="text" 
+          id="fullName" 
+          name="fullName" 
+          [(ngModel)]="signupData.full_name"
+          required
+          placeholder="Enter your full name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          [(ngModel)]="signupData.email"
+          required
+          placeholder="Enter your email"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          [(ngModel)]="signupData.password"
+          required
+          placeholder="Create a password"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input 
+          type="password" 
+          id="confirmPassword" 
+          name="confirmPassword" 
+          [(ngModel)]="signupData.confirmPassword"
+          required
+          placeholder="Confirm your password"
+        />
+      </div>
+
+      <div class="form-options">
+        <label class="checkbox-label">
+          <input type="checkbox" name="terms" required>
+          <span class="checkmark"></span>
+          I agree to the Terms of Service and Privacy Policy
+        </label>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <div class="success-message" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+
+      <button type="submit" class="btn btn-primary auth-btn" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Create Account</span>
+        <span *ngIf="isLoading" class="loading-spinner">
+          <span class="spinner"></span>
+          Creating account...
+        </span>
+      </button>
+    </form>
+
+      <div class="auth-footer">
+        <p>Already have an account? <a href="javascript:void(0)" (click)="navigateToLogin()">Login</a></p>
+        <p><a href="javascript:void(0)" (click)="navigateToHome()">Back to Home</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+

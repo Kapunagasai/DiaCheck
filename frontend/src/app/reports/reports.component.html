@@ -1,0 +1,210 @@
+<div class="reports-container">
+  <div class="container">
+    <div class="reports-header">
+      <h1>Diabetes Assessment & Reports</h1>
+      <p>Enter your health metrics for an instant AI-powered diabetes risk prediction</p>
+    </div>
+
+    <div class="reports-content">
+      <div class="test-section">
+        <div class="test-card">
+          <h2>{{ isEditMode ? 'Edit Assessment' : 'New Diabetes Assessment' }}</h2>
+          <p>{{ isEditMode ? 'Update your health metrics and get a new prediction' : 'Fill in your health metrics to get an instant AI-powered risk prediction' }}</p>
+
+          <!-- New Report Form -->
+          <form class="test-form" *ngIf="!isEditMode" (ngSubmit)="onSubmitTest()">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pregnancies">Pregnancies</label>
+                <input type="number" id="pregnancies" name="pregnancies" [(ngModel)]="testData.pregnancies" placeholder="Number of pregnancies" min="0" />
+              </div>
+              <div class="form-group">
+                <label for="glucose">Glucose (mg/dL)</label>
+                <input type="number" id="glucose" name="glucose" [(ngModel)]="testData.glucose" placeholder="Glucose level" min="0" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bloodPressure">Blood Pressure (mm Hg)</label>
+                <input type="number" id="bloodPressure" name="bloodPressure" [(ngModel)]="testData.bloodPressure" placeholder="Blood pressure" min="0" />
+              </div>
+              <div class="form-group">
+                <label for="skinThickness">Skin Thickness (mm)</label>
+                <input type="number" id="skinThickness" name="skinThickness" [(ngModel)]="testData.skinThickness" placeholder="Skin thickness" min="0" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="insulin">Insulin (μU/mL)</label>
+                <input type="number" id="insulin" name="insulin" [(ngModel)]="testData.insulin" placeholder="Insulin level" min="0" />
+              </div>
+              <div class="form-group">
+                <label for="bmi">BMI</label>
+                <input type="number" id="bmi" name="bmi" [(ngModel)]="testData.bmi" placeholder="Body Mass Index" min="0" step="0.1" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dpf">Diabetes Pedigree Function</label>
+                <input type="number" id="dpf" name="dpf" [(ngModel)]="testData.dpf" placeholder="DPF (0.0-2.5)" min="0" max="2.5" step="0.1" />
+              </div>
+              <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" [(ngModel)]="testData.age" placeholder="Age in years" min="1" max="120" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary test-btn" [disabled]="isLoading || !testData.glucose || !testData.bmi || !testData.age">
+              <span *ngIf="!isLoading">Get Prediction</span>
+              <span *ngIf="isLoading" class="loading-spinner"><span class="spinner"></span>Analyzing...</span>
+            </button>
+            <div class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</div>
+          </form>
+
+          <!-- Edit Report Form -->
+          <form class="test-form" *ngIf="isEditMode" (ngSubmit)="onSubmitEdit()">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="edit-pregnancies">Pregnancies</label>
+                <input type="number" id="edit-pregnancies" name="pregnancies" [(ngModel)]="editData.pregnancies" placeholder="Number of pregnancies" min="0" />
+              </div>
+              <div class="form-group">
+                <label for="edit-glucose">Glucose (mg/dL)</label>
+                <input type="number" id="edit-glucose" name="glucose" [(ngModel)]="editData.glucose" placeholder="Glucose level" min="0" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="edit-bloodPressure">Blood Pressure (mm Hg)</label>
+                <input type="number" id="edit-bloodPressure" name="bloodPressure" [(ngModel)]="editData.bloodPressure" placeholder="Blood pressure" min="0" />
+              </div>
+              <div class="form-group">
+                <label for="edit-skinThickness">Skin Thickness (mm)</label>
+                <input type="number" id="edit-skinThickness" name="skinThickness" [(ngModel)]="editData.skinThickness" placeholder="Skin thickness" min="0" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="edit-insulin">Insulin (μU/mL)</label>
+                <input type="number" id="edit-insulin" name="insulin" [(ngModel)]="editData.insulin" placeholder="Insulin level" min="0" />
+              </div>
+              <div class="form-group">
+                <label for="edit-bmi">BMI</label>
+                <input type="number" id="edit-bmi" name="bmi" [(ngModel)]="editData.bmi" placeholder="Body Mass Index" min="0" step="0.1" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="edit-dpf">Diabetes Pedigree Function</label>
+                <input type="number" id="edit-dpf" name="dpf" [(ngModel)]="editData.dpf" placeholder="DPF (0.0-2.5)" min="0" max="2.5" step="0.1" />
+              </div>
+              <div class="form-group">
+                <label for="edit-age">Age</label>
+                <input type="number" id="edit-age" name="age" [(ngModel)]="editData.age" placeholder="Age in years" min="1" max="120" required />
+              </div>
+            </div>
+            <div class="button-group">
+              <button type="submit" class="btn btn-primary test-btn" [disabled]="isLoading || !editData.glucose || !editData.bmi || !editData.age">
+                <span *ngIf="!isLoading">Update Report</span>
+                <span *ngIf="isLoading" class="loading-spinner"><span class="spinner"></span>Updating...</span>
+              </button>
+              <button type="button" class="btn btn-secondary" (click)="cancelEdit()" [disabled]="isLoading">Cancel</button>
+            </div>
+            <div class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</div>
+          </form>
+
+          <div class="test-result" *ngIf="showResults && currentResult">
+            <h3>Test Results</h3>
+            
+            <!-- Urgent Warning Banner -->
+            <div class="urgent-warning-banner" *ngIf="currentResult.probability > 0.7 || currentResult.glucose > 180">
+              <div class="warning-icon">⚠️</div>
+              <div class="warning-content">
+                <strong>URGENT: CONSULT YOUR DOCTOR IMMEDIATELY</strong>
+                <p>Your results indicate high diabetes risk. Please seek medical attention for proper evaluation and treatment.</p>
+              </div>
+            </div>
+
+            <div class="result-card" [style.border-left-color]="getRiskLevelColor(currentResult.probability)">
+              <div class="result-header">
+                <span class="risk-level" [style.color]="getRiskLevelColor(currentResult.probability)">
+                  {{ currentResult.prediction }}
+                </span>
+                <span class="probability">{{ (currentResult.probability * 100) | number:'1.1-1' }}% Risk</span>
+              </div>
+              <div class="result-details">
+                <div class="explanation-box" [innerHTML]="formatExplanation(currentResult.explanation)"></div>
+                <div class="metrics-summary">
+                  <span>Glucose: {{ currentResult.glucose }} mg/dL</span>
+                  <span>BMI: {{ currentResult.bmi }}</span>
+                  <span>Age: {{ currentResult.age }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-section">
+        <div class="history-card">
+          <h2>Test History</h2>
+          <div class="history-list">
+            <div class="history-item" *ngFor="let report of reports">
+              <div class="history-content" (click)="viewReportDetail(report)">
+                <div class="history-header">
+                  <span class="history-date">{{ report.date | date:'shortDate' }}</span>
+                  <span class="risk-badge" [style.color]="getRiskLevelColor(report.probability)">
+                    {{ getRiskLevelText(report.probability) }}
+                  </span>
+                </div>
+                <div class="history-metrics">
+                  <div class="metric">
+                    <span class="metric-label">Glucose:</span>
+                    <span class="metric-value">{{ report.glucose }} mg/dL</span>
+                  </div>
+                  <div class="metric">
+                    <span class="metric-label">BMI:</span>
+                    <span class="metric-value">{{ report.bmi }}</span>
+                  </div>
+                  <div class="metric">
+                    <span class="metric-label">Risk:</span>
+                    <span class="metric-value">{{ (report.probability * 100) | number:'1.1-1' }}%</span>
+                  </div>
+                </div>
+                
+                <div class="view-detail-hint">
+                  <span>Click to view full diagnosis & AI analysis →</span>
+                </div>
+              </div>
+              
+              <div class="action-buttons">
+                <button class="btn-icon btn-edit" (click)="editReport(report); $event.stopPropagation()" title="Edit Report">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                </button>
+                <button class="btn-icon btn-delete" (click)="deleteReport(report); $event.stopPropagation()" title="Delete Report">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="no-history" *ngIf="reports.length === 0">
+              <p>No assessment history available. Take your first test to see results here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-nav">
+      <button class="btn btn-secondary" (click)="navigateToDashboard()">Dashboard</button>
+      <button class="btn btn-primary" (click)="navigateToChatbot()">Chat with AI</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,111 @@
+<div class="chatbot-container">
+  <div class="chatbot-header">
+    <div class="header-content">
+      <div class="bot-info">
+        <div class="bot-avatar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </div>
+        <div class="bot-details">
+          <h2>Health AI Assistant</h2>
+          <span class="bot-status">AI Reasoning Online</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" (click)="clearChat()" title="Clear Chat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+        <button class="btn-icon" (click)="toggleFull()" [title]="isMaximized ? 'Minimize' : 'Fill Screen'">
+          <svg *ngIf="!isMaximized" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+          </svg>
+          <svg *ngIf="isMaximized" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/>
+          </svg>
+        </button>
+        <button class="btn-icon" *ngIf="!isFloating" (click)="navigateToDashboard()" title="Dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </button>
+        <button class="btn-icon" *ngIf="isFloating" (click)="close()" title="Close chat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-messages" #chatMessages>
+    <div class="message" 
+         *ngFor="let message of messages" 
+         [class.user-message]="message.type === 'user'"
+         [class.bot-message]="message.type === 'bot'">
+      <div class="message-content">
+        <div class="message-avatar" *ngIf="message.type === 'bot'">AI</div>
+        <div class="message-avatar" *ngIf="message.type === 'user'">YOU</div>
+        <div class="message-text" 
+             *ngIf="message.type === 'bot'"
+             [innerHTML]="parseMarkdown(message.text)">
+        </div>
+        <div class="message-text" *ngIf="message.type === 'user'">
+          {{ message.text }}
+        </div>
+        <div class="message-time">
+          {{ formatTime(message.timestamp) }}
+        </div>
+      </div>
+    </div>
+
+    <div class="typing-indicator" *ngIf="isTyping">
+      <div class="typing-content">
+        <div class="typing-avatar">AI</div>
+        <div class="typing-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <div class="input-container">
+      <textarea 
+        [(ngModel)]="newMessage"
+        (keypress)="handleKeyPress($event)"
+        placeholder="Ask about diabetes symptoms, prevention, diet, or lifestyle..."
+        rows="1"
+        #messageInput>
+      </textarea>
+      <button 
+        class="send-btn" 
+        (click)="sendMessage()"
+        [disabled]="!newMessage.trim() || isTyping"
+        title="Send message">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+    <div class="quick-actions">
+      <button class="quick-btn" (click)="newMessage = 'What are the main symptoms of diabetes in women?'">
+        General Symptoms
+      </button>
+      <button class="quick-btn" (click)="newMessage = 'How can I prevent diabetes through lifestyle changes?'">
+        Prevention Tips
+      </button>
+      <button class="quick-btn" (click)="newMessage = 'Suggest a healthy diet for diabetes prevention'">
+        Dietary Advice
+      </button>
+    </div>
+  </div>
+</div>

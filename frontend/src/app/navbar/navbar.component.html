@@ -1,0 +1,35 @@
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-brand">
+      <a [routerLink]="isLoggedIn() ? '/dashboard' : '/home'" class="brand-link">
+        <span class="brand-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Women's Health AI</span>
+      </a>
+    </div>
+
+    <div class="nav-menu" [class.active]="isMenuOpen">
+      <a routerLink="/home" class="nav-link" *ngIf="!isLoggedIn()">Home</a>
+      <a (click)="toggleChatbot()" class="nav-link chatbot-nav-link" *ngIf="isLoggedIn()">AI Assistant</a>
+      
+      <ng-container *ngIf="!isLoggedIn()">
+        <a routerLink="/login" class="nav-link btn-nav-login">Login</a>
+      </ng-container>
+      
+      <ng-container *ngIf="isLoggedIn()">
+        <a routerLink="/dashboard" class="nav-link">Home</a>
+        <a routerLink="/reports" class="nav-link">Reports</a>
+        <a (click)="logout()" class="nav-link logout-link">Logout</a>
+      </ng-container>
+    </div>
+
+    <div class="nav-toggle" (click)="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</nav>

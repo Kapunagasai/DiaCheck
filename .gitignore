@@ -1,0 +1,129 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Python
+# ═══════════════════════════════════════════════════════════════════════════════
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.Python
+
+# Virtual Environments
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# PyCharm
+.idea/
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Node.js & Angular
+# ═══════════════════════════════════════════════════════════════════════════════
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/tmp/
+frontend/out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+.angular/
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Environment & Secrets
+# ═══════════════════════════════════════════════════════════════════════════════
+.env
+.env.local
+.env.*.local
+*.env
+
+# API Keys (double-check these are in .env)
+# NEVER commit:
+# - GROQ_API_KEY
+# - GROQ_CHATBOT_API_KEY
+# - PINECONE_API_KEY
+# - DB_PASSWORD
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Database
+# ═══════════════════════════════════════════════════════════════════════════════
+*.db
+*.sqlite3
+*.sqlite
+postgres_data/
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Machine Learning
+# ═══════════════════════════════════════════════════════════════════════════════
+# Trained models (if you want to retrain each time)
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+
+# Datasets (keep diabetes.csv in repo for reproducibility)
+# *.csv
+
+# Model cache
+.cache/
+models/
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# IDE & Editors
+# ═══════════════════════════════════════════════════════════════════════════════
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Logs & Temporary Files
+# ═══════════════════════════════════════════════════════════════════════════════
+*.log
+logs/
+*.tmp
+*.temp
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# OS Files
+# ═══════════════════════════════════════════════════════════════════════════════
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Testing & Coverage
+# ═══════════════════════════════════════════════════════════════════════════════
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Project Specific
+# ═══════════════════════════════════════════════════════════════════════════════
+# Keep diabetes.csv for ML model training
+# Ignore any user-uploaded data files
+uploads/
+user_data/
+
+# Ignore compiled Angular output
+frontend/dist/
+frontend/.angular/cache/

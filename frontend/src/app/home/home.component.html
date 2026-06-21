@@ -1,0 +1,180 @@
+<div class="hero">
+  <div class="hero-background">
+    <div class="hero-particles"></div>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+        </span>
+        <span>Advanced AI Monitor</span>
+      </div>
+      <h1 class="fade-in">Precision Diabetes Monitoring</h1>
+      <p class="fade-in">Advanced medical AI diagnostics for women, providing clear clinical insights and proactive health management for diabetes prevention.</p>
+      
+      <div class="hero-buttons fade-in" *ngIf="isLoggedIn()">
+        <button class="btn btn-primary" (click)="navigateToTest()">
+          <span class="btn-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+            </svg>
+          </span>
+          Test Now
+        </button>
+        <button class="btn btn-outline-white" (click)="toggleChatbot()">
+          <span class="btn-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </span>
+          Open AI Assistant
+        </button>
+      </div>
+      <div class="hero-buttons fade-in" *ngIf="!isLoggedIn()">
+        <button class="btn btn-primary" (click)="navigateToLogin()">
+          Login to Access AI Assistant
+        </button>
+      </div>
+      
+      <div class="hero-stats fade-in">
+        <div class="stat-item">
+          <span class="stat-number">94%</span>
+          <span class="stat-label">Diagnostic Accuracy</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">Real-time</span>
+          <span class="stat-label">Medical Feedback</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">24/7</span>
+          <span class="stat-label">AI Support</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image fade-in">
+      <div class="image-wrapper">
+        <img src="assets/medical_workstation.png" alt="Clinical AI Diagnostic Station" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="about">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="fade-in">Modern Healthcare for Women</h2>
+      <p class="fade-in">Our platform combines medical-grade algorithms with natural language insights to help you manage health risks effectively.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card fade-in">
+        <div class="card-icon-wrapper">
+          <div class="card-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+            </svg>
+          </div>
+        </div>
+        <h3>Medical-Grade AI</h3>
+        <p>Advanced ensemble models analyze your health indicators using the same metrics as clinical laboratory screenings.</p>
+        <div class="card-features">
+          <span class="feature-tag">Clinically Verified</span>
+          <span class="feature-tag">High Fidelity</span>
+        </div>
+      </div>
+      <div class="about-card fade-in">
+        <div class="card-icon-wrapper">
+          <div class="card-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+        </div>
+        <h3>Narrative Clinical Insights</h3>
+        <p>Our system translates complex statistical data into clear, understandable medical narratives so you're never in the dark.</p>
+        <div class="card-features">
+          <span class="feature-tag">Explainable AI</span>
+          <span class="feature-tag">Zero Jargon</span>
+        </div>
+      </div>
+      <div class="about-card fade-in">
+        <div class="card-icon-wrapper">
+          <div class="card-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+            </svg>
+          </div>
+        </div>
+        <h3>Complete Wellness</h3>
+        <p>Personalized preventive roadmaps focused on nutrition, activity, and metabolic health tailored specifically for women.</p>
+        <div class="card-features">
+          <span class="feature-tag">Women's Health</span>
+          <span class="feature-tag">Prevention</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="fade-in">AI-Powered Health Clarity</h2>
+      <p class="fade-in">Experience the future of women's metabolic health monitoring with our professional diagnostic platform.</p>
+    </div>
+    <div class="features-content">
+      <div class="features-text fade-in">
+        <h3>Clinical Precision & Clarity</h3>
+        <p>Our AI analyzes metrics in real-time to provide insights that help you take proactive steps towards your health goals.</p>
+        <ul class="features-list">
+          <li><span class="check-icon">✓</span> Multi-model Voting Ensemble</li>
+          <li><span class="check-icon">✓</span> Personalized Health Roadmaps</li>
+          <li><span class="check-icon">✓</span> Professional Clinical Oversight</li>
+          <li><span class="check-icon">✓</span> Real-time Metric Analysis</li>
+        </ul>
+        <button class="btn btn-primary" (click)="navigateToLogin()" *ngIf="!isLoggedIn()">
+          Get Started – Login Free
+        </button>
+        <button class="btn btn-primary" (click)="navigateToTest()" *ngIf="isLoggedIn()">
+          Test Now
+        </button>
+      </div>
+      <div class="features-image fade-in">
+        <div class="image-container">
+          <img src="assets/early_detection.png" alt="Early Diabetes Detection by Clinical AI" />
+          <div class="image-badge">
+            <span class="badge-text">Clinical Grade Accuracy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lifestyle">
+  <div class="container">
+    <div class="lifestyle-content">
+      <div class="lifestyle-image fade-in">
+        <div class="image-wrapper">
+          <img src="assets/wellness_lifestyle.png" alt="Health and Wellness for Women" />
+        </div>
+      </div>
+      <div class="lifestyle-text fade-in">
+        <h2>Holistic Health Support</h2>
+        <p>Metabolic health is about lifestyle as much as metrics. Our assistant provides tailored advice on wellness specifically for women.</p>
+        <div class="lifestyle-features">
+          <div class="l-feature">
+            <h4>Nutritional Support</h4>
+            <p>Evidence-based dietary advice to maintain stable glucose.</p>
+          </div>
+          <div class="l-feature">
+            <h4>Physical Wellness</h4>
+            <p>Sustainable activity plans that enhance insulin health.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

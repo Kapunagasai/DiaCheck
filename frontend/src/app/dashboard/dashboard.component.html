@@ -1,0 +1,113 @@
+<div class="dashboard-container">
+  <div class="container">
+    <div class="dashboard-header">
+      <h1>Welcome back, {{ user.full_name || 'valued member' }}</h1>
+      <p>Your comprehensive diabetes health overview</p>
+    </div>
+
+    <div class="stats-grid fade-in">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <h3>{{ stats.totalReports }}</h3>
+          <p>Health Assessments</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="color: var(--danger-color);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <h3>{{ stats.highRiskCount }}</h3>
+          <p>High Risk Alerts</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <h3>{{ stats.lastTestDate ? (stats.lastTestDate | date:'shortDate') : 'Pending' }}</h3>
+          <p>Last Evaluation</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 16v-4"></path>
+            <path d="M12 8h.01"></path>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <h3>{{ recentReports[0] ? getRiskLevelText(recentReports[0].probability) : 'No metrics' }}</h3>
+          <p>Current Health Status</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-action-area fade-in">
+      <div class="assessment-hero-card" (click)="navigateToTest()">
+        <div class="hero-card-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+          </svg>
+        </div>
+        <div class="hero-card-content">
+          <h2>Check Diabetes Assessment</h2>
+          <p>Launch our advanced AI engine for a precise clinical risk evaluation based on your latest medical metrics.</p>
+          <button class="btn btn-primary btn-hero">Start New Assessment Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-content">
+      <div class="recent-reports full-width">
+        <div class="section-header">
+          <h2>Recent Medical Reports</h2>
+          <button class="btn btn-primary" (click)="navigateToReports()">View Detailed History</button>
+        </div>
+        <div class="reports-list">
+          <div class="report-card" *ngFor="let report of recentReports">
+            <div class="report-header">
+              <span class="report-date">{{ report.date | date:'shortDate' }}</span>
+              <span class="risk-badge" [style.color]="getRiskLevelColor(report.probability)">
+                {{ getRiskLevelText(report.probability) }}
+              </span>
+            </div>
+            <div class="report-metrics">
+              <div class="metric">
+                <span class="metric-label">Glucose:</span>
+                <span class="metric-value">{{ report.glucose }} mg/dL</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Risk Probability:</span>
+                <span class="metric-value">{{ (report.probability * 100) | number:'1.1-1' }}%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="no-reports" *ngIf="recentReports.length === 0">
+            <p>No medical reports identified yet. Initiate your first clinical assessment above.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

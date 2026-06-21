@@ -1,0 +1,70 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-image">
+      <img src="assets/medical_workstation.png" alt="Clinical Precision" />
+      <div class="image-overlay">
+        <h2>Clinical Precision</h2>
+        <p>Access your personalized, AI-powered metabolic insights and preventive care roadmap.</p>
+      </div>
+    </div>
+    
+    <div class="auth-form-container">
+      <div class="auth-header">
+        <h2>Welcome Back</h2>
+        <p>Login to your health dashboard</p>
+      </div>
+
+    <form class="auth-form" (ngSubmit)="onLogin()">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          [(ngModel)]="loginData.email"
+          required
+          placeholder="Enter your email"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          [(ngModel)]="loginData.password"
+          required
+          placeholder="Enter your password"
+        />
+      </div>
+
+      <div class="form-options">
+        <label class="checkbox-label">
+          <input type="checkbox" name="remember">
+          <span class="checkmark"></span>
+          Remember me
+        </label>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" class="btn btn-primary auth-btn" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Login</span>
+        <span *ngIf="isLoading" class="loading-spinner">
+          <span class="spinner"></span>
+          Logging in...
+        </span>
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>Don't have an account? <a href="javascript:void(0)" (click)="navigateToSignup()">Sign up</a></p>
+      <p><a href="javascript:void(0)" (click)="navigateToHome()">Back to Home</a></p>
+    </div>
+
+    </div>
+  </div>
+</div>

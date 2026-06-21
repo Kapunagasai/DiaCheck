@@ -1,0 +1,33 @@
+{
+  "/api/chatbot": {
+    "target": "http://127.0.0.1:8002",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug",
+    "pathRewrite": { "^/api/chatbot": "/api/chatbot" }
+  },
+  "/api/auth": {
+    "target": "http://127.0.0.1:8003",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/api/reports": {
+    "target": "http://127.0.0.1:8003",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/api/user": {
+    "target": "http://127.0.0.1:8003",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/ml": {
+    "target": "http://127.0.0.1:8001",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}
